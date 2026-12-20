@@ -1,0 +1,13 @@
+{
+  "default_voices": {
+    "female": {
+      "name": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL"
+    },
+    "male": {
+      "name": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    }
+  },
+  "user_voices": {}
+}
