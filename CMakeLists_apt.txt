@@ -1,0 +1,35 @@
+﻿cmake_minimum_required(VERSION 3.16)
+project(tts_bot CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Threads REQUIRED)
+find_package(OpenSSL REQUIRED)
+find_package(CURL REQUIRED)
+find_package(Boost REQUIRED COMPONENTS system filesystem)
+
+# tgbot-cpp installed via cmake --install
+find_package(TgBot REQUIRED)
+
+# nlohmann/json via apt (nlohmann-json3-dev)
+find_package(nlohmann_json REQUIRED)
+
+add_executable(tts_bot main.cpp)
+
+target_link_libraries(tts_bot PRIVATE
+    TgBot
+    CURL::libcurl
+    OpenSSL::SSL
+    OpenSSL::Crypto
+    Boost::system
+    Boost::filesystem
+    nlohmann_json::nlohmann_json
+    Threads::Threads
+)
+
+add_custom_command(TARGET tts_bot POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/voices.json"
+        "$<TARGET_FILE_DIR:tts_bot>/voices.json"
+)
